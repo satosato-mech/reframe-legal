@@ -136,6 +136,14 @@
   .list li { background: var(--card); border-radius: 18px; padding: 16px 20px; font-size: 14.5px; }
   .list li b { display: block; font-size: 15.5px; }
 
+  /* articles */
+  .articles { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: grid; gap: 12px; }
+  .articles a { display: block; background: var(--card); border-radius: 18px; padding: 18px 48px 18px 22px; text-decoration: none; position: relative; transition: transform .12s; }
+  .articles a:hover { transform: translateY(-2px); }
+  .articles a::after { content: "→"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 900; }
+  .articles b { display: block; font-size: 15.5px; line-height: 1.6; }
+  .articles span { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+
   /* final */
   .final { text-align: center; padding: 80px 0 88px; }
   .final .bubble { display: inline-block; background: var(--card); border-radius: 22px; padding: 14px 24px; font-weight: 700; margin-bottom: 8px; position: relative; }
@@ -313,6 +321,14 @@
       <li><b>モンスター図鑑</b>向き合うほど姿が変わり、「やれた証」が残ります</li>
       <li><b>シェアカード</b>ふりかえりをかわいいカードにして残せます</li>
       <li><b>アカウント登録なし</b>タスク名などの記録は端末の中にだけ保存</li>
+    </ul>
+
+    <h2 style="margin-top:72px">読みもの</h2>
+    <p class="sub">「めんどくさい」と見積もりについて、noteに書いています。</p>
+    <ul class="articles">
+      <li><a href="https://note.com/clever_lotus939/n/n1909ad4ad0b0"><b>洗い物が「めんどくさい」のは、見積もりが大きすぎるからかもしれない</b><span>やる前のほうが大きく見える3つの理由と、紙でもできる記録のやり方</span></a></li>
+      <li><a href="https://note.com/clever_lotus939/n/n100e321620ec"><b>「めんどくさい」には7つのタイプがある。家事が進まない日の手なずけ方</b><span>7匹のモンスターごとの、手が止まる理由と手なずけ方</span></a></li>
+      <li><a href="https://note.com/clever_lotus939/n/n3c4f059a5474"><b>先延ばし対策のタイマーアプリを作っていたら、主役はタイマーじゃなかった話</b><span>Reframeを作っている人の、開発の話</span></a></li>
     </ul>
   </div>
 </section>
