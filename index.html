@@ -84,6 +84,34 @@
   .phone.sm { max-width: 250px; border-radius: 36px; padding: 8px; }
   .phone.sm img { border-radius: 29px; }
 
+  /* hero stage: phone with monsters around it */
+  .stage { position: relative; max-width: 440px; width: 100%; margin: 0 auto; padding: 10px 0; }
+  .stage::before { content: ""; position: absolute; inset: 8% -4% 4%; background: var(--bg-deep); border-radius: 50%; z-index: -1; }
+  .stage .phone { position: relative; z-index: 1; max-width: 270px; }
+  .fm { position: absolute; z-index: 2; width: 92px; height: auto; filter: drop-shadow(0 6px 6px rgba(74, 63, 53, .16)); animation: bob 4.5s ease-in-out infinite; }
+  .f1 { left: -2%; top: 6%; width: 104px; }
+  .f2 { right: 0; top: 2%; animation-delay: -1.2s; }
+  .f3 { right: -4%; top: 38%; width: 98px; animation-delay: -2.4s; }
+  .f4 { left: -4%; top: 44%; width: 84px; animation-delay: -.6s; }
+  .f5 { left: 2%; bottom: 4%; width: 86px; animation-delay: -3s; }
+  .f6 { right: 2%; bottom: 2%; width: 90px; animation-delay: -1.8s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .fm { animation: none; } }
+
+  /* custom monsters */
+  .custom { max-width: 900px; margin: 0 auto; }
+  .customs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto 34px; }
+  .cm { background: var(--card); border-radius: 20px; padding: 16px 10px 14px; text-align: center; width: calc((100% - 48px) / 5); }
+  .cm img { width: 84px; height: 84px; object-fit: contain; margin: 0 auto 8px; }
+  .cm b { display: block; font-size: 14px; line-height: 1.4; }
+  .cm span { display: block; font-size: 11.5px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+  .howto { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 820px; counter-reset: h; }
+  .howto li { background: var(--card); border-radius: 18px; padding: 16px 18px; font-size: 14px; color: var(--ink-soft); counter-increment: h; }
+  .howto li b { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 2px; }
+  .howto li b::before { content: counter(h); display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 1px; }
+  .fine { text-align: center; font-size: 12.5px; color: var(--ink-soft); margin: 18px auto 0; }
+  .plus { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--green); padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; }
+
   /* sections */
   section { padding: 72px 0; }
   .band { background: var(--card); }
@@ -168,6 +196,14 @@
     .row, .row.flip { grid-template-columns: 1fr; gap: 28px; text-align: center; }
     .row.flip .phone { order: 0; }
     .row + .row { margin-top: 60px; }
+    .stage { max-width: 360px; }
+    .stage .phone { max-width: 220px; }
+    .fm { width: 72px; }
+    .f1 { width: 80px; } .f3 { width: 76px; } .f4 { width: 66px; } .f5 { width: 68px; } .f6 { width: 70px; }
+    .cm { width: calc((100% - 24px) / 3); padding: 14px 5px 12px; }
+    .cm img { width: 70px; height: 70px; }
+    .cm b { font-size: 12.5px; letter-spacing: -0.02em; }
+    .howto { grid-template-columns: 1fr; }
     .list { grid-template-columns: 1fr; }
     .why { padding: 28px 22px; }
   }
@@ -201,7 +237,15 @@
       <a class="cta" href="https://apps.apple.com/jp/app/id6800379840">App Store で見る <small>無料</small></a>
       <p class="note">iPhone 対応・アカウント登録なし</p>
     </div>
-    <div class="phone"><img src="img/home.webp" alt="ホーム画面。思ったより軽かったモンスターがビンにたまっている" width="600" height="1109"></div>
+    <div class="stage">
+      <div class="phone"><img src="img/home.webp" alt="ホーム画面。思ったより軽かったモンスターがビンにたまっている" width="600" height="1109"></div>
+      <img class="fm f1" src="img/m-dragon.webp" alt="" aria-hidden="true">
+      <img class="fm f2" src="img/m-ghost.webp" alt="" aria-hidden="true">
+      <img class="fm f3" src="img/m-bat.webp" alt="" aria-hidden="true">
+      <img class="fm f4" src="img/m-golem.webp" alt="" aria-hidden="true">
+      <img class="fm f5" src="img/m-chameleon.webp" alt="" aria-hidden="true">
+      <img class="fm f6" src="img/m-wolf.webp" alt="" aria-hidden="true">
+    </div>
   </div>
 </section>
 
@@ -301,6 +345,27 @@
   </div>
 </section>
 
+<section style="padding-top:8px">
+  <div class="wrap custom">
+    <div style="text-align:center"><span class="plus">Reframe プラス</span></div>
+    <h2>自分のクセを、<br>自分だけのモンスターに</h2>
+    <p class="sub">7匹にぴったり当てはまらない「めんどくさい」もあります。名前と、頭の中でささやく思考を書くと、自分だけの1匹をつくれます。倒す相手ではなく、気づくための鏡です。</p>
+    <div class="customs">
+      <div class="cm"><img src="img/c-sns.webp" alt="" loading="lazy"><b>SNSぐるぐる</b><span>ちょっとだけ見るつもりが、気づいたら1時間</span></div>
+      <div class="cm"><img src="img/c-reply.webp" alt="" loading="lazy"><b>お返事おばけ</b><span>返信が遅れすぎて、今さら返せない</span></div>
+      <div class="cm"><img src="img/c-bear.webp" alt="" loading="lazy"><b>ひとりでかかえる</b><span>人に頼むのは迷惑だから、全部自分で</span></div>
+      <div class="cm"><img src="img/c-chick.webp" alt="" loading="lazy"><b>ぎりぎりキング</b><span>締切の前にならないと、エンジンがかからない</span></div>
+      <div class="cm"><img src="img/c-cat.webp" alt="" loading="lazy"><b>ごほうびネコ</b><span>休んだら、終わらなくなる</span></div>
+    </div>
+    <ol class="howto">
+      <li><b>名前と思考を書く</b>もとにする生き物や色も、選べます（任意）</li>
+      <li><b>AIに描いてもらう</b>プロンプトをコピーして、ChatGPT などに貼るだけ</li>
+      <li><b>画像を選んで登録</b>背景を切り抜いて、図鑑の仲間に</li>
+    </ol>
+    <p class="fine">上の5匹は、この機能で実際につくった例です。手持ちの写真からつくることもできます。</p>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <h2>なぜ「記録」なのか</h2>
@@ -327,6 +392,7 @@
     <p class="sub">「めんどくさい」と見積もりについて、noteに書いています。</p>
     <ul class="articles">
       <li><a href="https://note.com/clever_lotus939/n/n1909ad4ad0b0"><b>洗い物が「めんどくさい」のは、見積もりが大きすぎるからかもしれない</b><span>やる前のほうが大きく見える3つの理由と、紙でもできる記録のやり方</span></a></li>
+      <li><a href="https://note.com/clever_lotus939/n/nb70e53b37c57"><b>洗濯物の山が「めんどくさい」日は、タオル1枚だけたたんでみる</b><span>山を見ないで1枚だけ見る、小さな始め方</span></a></li>
       <li><a href="https://note.com/clever_lotus939/n/n100e321620ec"><b>「めんどくさい」には7つのタイプがある。家事が進まない日の手なずけ方</b><span>7匹のモンスターごとの、手が止まる理由と手なずけ方</span></a></li>
       <li><a href="https://note.com/clever_lotus939/n/n3c4f059a5474"><b>先延ばし対策のタイマーアプリを作っていたら、主役はタイマーじゃなかった話</b><span>Reframeを作っている人の、開発の話</span></a></li>
     </ul>
